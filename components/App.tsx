@@ -12,6 +12,7 @@ import Journal from "./Journal";
 import TradeForm, { type TradeInit } from "./TradeForm";
 import { compute, DEFAULT_SETTINGS, type JSettings, type Review, type Trade } from "@/lib/journal";
 import Verify, { type Seen } from "./Verify";
+import Backtest from "./Backtest";
 
 export type WatchItem = { ticker: string; name: string; date: string; price: number | null; rate: number | null };
 
@@ -126,7 +127,7 @@ export default function App() {
         onNew={init => openForm({ side: "buy", ...init })} onEdit={t => openForm(t)} say={say}
         backup={() => ({ app: "us-surge-journal", savedAt: new Date().toISOString(), trades, reviews, settings, watch })}
         restore={j => { const b = j as { trades: Trade[]; reviews?: Record<string, Review>; settings?: JSettings; watch?: typeof watch }; setTrades(b.trades); if (b.reviews) setReviews(b.reviews); if (b.settings) setJset(b.settings); if (b.watch) setWatch(b.watch); }} />}
-      {tab === "verify" && <Verify seen={seen} />}
+      {tab === "verify" && <><Backtest onOpen={openTicker} /><div className="h-3" /><Verify seen={seen} /></>}
 
       <footer className="mt-8 border-t border-[var(--line)] pt-4 text-xs leading-relaxed muted">
         이 앱의 정보는 공개 자료를 정리한 참고 자료이며 투자 권유가 아닙니다. 거래정지가 반복된 급등주는 다음 날 크게 떨어지는 경우가 많습니다. 시각은 미국 동부시간(ET)이며 한국 시간을 함께 적었습니다.
